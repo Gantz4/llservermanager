@@ -194,6 +194,18 @@ details p{color:var(--dim);margin:8px 0 0;font-size:14.5px}
 footer{border-top:1px solid var(--border);padding:34px 0;color:var(--muted);font-size:13.5px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 
+
+/* floating donate button */
+.fab-donate{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;font-weight:700;color:#fff;
+  background:linear-gradient(120deg,var(--pink),var(--accent),var(--pink));background-size:220% 100%;animation:drift 5s ease-in-out infinite;
+  box-shadow:0 10px 34px -6px rgba(244,114,182,.7)}
+.fab-donate::before{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid rgba(244,114,182,.6);animation:ring 2.2s ease-out infinite}
+.fab-donate i{animation:beat 1.4s ease-in-out infinite}
+.fab-donate:hover{transform:translateY(-3px) scale(1.04)}
+@keyframes drift{50%{background-position:100% 0}}
+@keyframes ring{0%{transform:scale(1);opacity:1}100%{transform:scale(1.35);opacity:0}}
+@media(max-width:600px){.fab-donate span{display:none}.fab-donate{padding:16px}}
+
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -211,7 +223,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
       <a href="#funciones">Funciones</a>
       <a href="#novedades">Novedades</a>
       <a href="#faq">Preguntas</a>
-      <a class="btn sm donate" data-donate href="#apoyar"><i class="fas fa-heart"></i>Apoyar</a>
+      <a class="btn sm donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><i class="fas fa-heart"></i>Apoyar</a>
     </div>
   </div>
 </nav>
@@ -223,7 +235,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
     <p class="lead rv">LL Server Manager descarga, instala, configura y vigila tus servidores de <b>Palworld</b> y <b>Hytale</b> por ti. Sin comandos, sin archivos raros y sin pelearte con el router.</p>
     <div class="cta rv">
       <a class="btn primary" data-download href="https://github.com/Gantz4/llservermanager/releases/latest"><i class="fas fa-download"></i>Descargar para Windows</a>
-      <a class="btn donate" data-donate href="#apoyar"><i class="fas fa-heart"></i>Apoyar el proyecto</a>
+      <a class="btn donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><i class="fas fa-heart"></i>Apoyar el proyecto</a>
       <a class="btn" href="https://github.com/Gantz4/llservermanager"><i class="fab fa-github"></i>Ver en GitHub</a>
     </div>
     <div class="meta rv"><span><i class="fab fa-windows"></i> Windows 10 / 11 (64 bits)</span>·<span><i class="fas fa-language"></i> En español</span>·<span><i class="fas fa-gift"></i> 100 % gratis</span></div>
@@ -298,7 +310,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
         <div class="gicon"><i class="fas fa-gamepad"></i></div>
         <h3>Próximamente</h3>
         <p>Ya estoy trabajando en los siguientes juegos.<br>Cuanto más apoyo, antes llegan.</p>
-        <a class="btn sm donate" data-donate href="#apoyar"><i class="fas fa-heart"></i>Acelerar el desarrollo</a>
+        <a class="btn sm donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><i class="fas fa-heart"></i>Acelerar el desarrollo</a>
       </article>
     </div>
   </div>
@@ -360,7 +372,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
         <div class="goal"><i class="fas fa-rocket"></i><b>Más funciones</b><br>Las que más pide la comunidad, primero.</div>
         <div class="goal"><i class="fas fa-bug-slash"></i><b>Más estabilidad</b><br>Arreglos rápidos y actualizaciones frecuentes.</div>
       </div>
-      <a class="btn donate" data-donate href="#apoyar" style="font-size:17px;padding:15px 30px"><i class="fas fa-heart"></i>Donar</a>
+      <a class="btn donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener" style="font-size:17px;padding:15px 30px"><i class="fas fa-mug-hot"></i>Donar en Ko-fi</a>
+      <p style="margin-top:16px"><a href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><img height="36" style="border:0;height:36px" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a></p>
+      <p style="margin-top:14px"><a class="btn" href="https://www.paypal.com/paypalme/gantz4oficial" target="_blank" rel="noopener"><i class="fab fa-paypal"></i>O dona con PayPal</a></p>
       <p style="margin-top:18px;font-size:13.5px">¿No puedes donar? Dale una <a href="https://github.com/Gantz4/llservermanager"><i class="fas fa-star"></i> estrella en GitHub</a> y compártelo con tus amigos. ¡También ayuda muchísimo!</p>
     </div>
   </div>
@@ -396,9 +410,11 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
   </div>
 </footer>
 
+<a class="fab-donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener" aria-label="Donar"><i class="fas fa-heart"></i><span>Apoya el proyecto</span></a>
+
 <script>
 // ── Edita solo estas dos líneas ──────────────────────────────────────────────
-const DONATE_URL = '';                       // tu enlace de donación, p. ej. 'https://ko-fi.com/tuusuario'
+const DONATE_URL = 'https://ko-fi.com/F1F016FDYT'; // tu enlace de donación
 const REPO = 'Gantz4/llservermanager';
 // ─────────────────────────────────────────────────────────────────────────────
 

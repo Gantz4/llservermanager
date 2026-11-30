@@ -12,7 +12,7 @@ Sin comandos, sin archivos raros y sin pelearte con el router.
 [![Descargar](https://img.shields.io/github/v/release/Gantz4/llservermanager?label=Descargar&style=for-the-badge&color=22d3ee&logo=windows&logoColor=white)](https://github.com/Gantz4/llservermanager/releases/latest)
 [![Descargas](https://img.shields.io/github/downloads/Gantz4/llservermanager/total?style=for-the-badge&color=a78bfa&label=Descargas)](https://github.com/Gantz4/llservermanager/releases)
 [![Página web](https://img.shields.io/badge/P%C3%A1gina-web-0ea5e9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://gantz4.github.io/llservermanager/)
-[![Apoyar](https://img.shields.io/badge/%E2%9D%A4-Apoyar_el_proyecto-f472b6?style=for-the-badge)](https://gantz4.github.io/llservermanager/#apoyar)
+[![Apoyar](https://img.shields.io/badge/%E2%9D%A4-Apoyar_el_proyecto-f472b6?style=for-the-badge)](https://ko-fi.com/F1F016FDYT)
 
 ![Windows](https://img.shields.io/badge/Windows_10%2F11-64_bits-0078D6?logo=windows&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-espa%C3%B1ol-34d399)
@@ -75,7 +75,9 @@ Cada donación me da más horas para trabajar en él: **más juegos, más funcio
 
 <div align="center">
 
-[![Donar](https://img.shields.io/badge/%E2%9D%A4_Donar-f472b6?style=for-the-badge)](https://gantz4.github.io/llservermanager/#apoyar)
+<a href='https://ko-fi.com/F1F016FDYT' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi6.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
+
+[![PayPal](https://img.shields.io/badge/PayPal-Donar-0070ba?style=for-the-badge&logo=paypal)](https://www.paypal.com/paypalme/gantz4oficial)
 
 ¿No puedes donar? Dale una ⭐ a este repositorio y compártelo. ¡También ayuda muchísimo!
 
