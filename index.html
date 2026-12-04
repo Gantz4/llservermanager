@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LL Server Manager — Crea tus servidores de juegos en minutos</title>
-<meta name="description" content="Crea y gestiona servidores de Palworld y Hytale en tu PC sin comandos ni archivos raros. Gratis para Windows.">
+<meta name="description" content="Crea y gestiona servidores de Palworld, Hytale, Minecraft, Project Zomboid y Valheim en tu PC sin comandos ni archivos raros. Gratis para Windows.">
 <meta property="og:title" content="LL Server Manager">
-<meta property="og:description" content="Crea y gestiona servidores de Palworld y Hytale en tu PC sin comandos. Gratis para Windows.">
+<meta property="og:description" content="Crea y gestiona servidores de Palworld, Hytale, Minecraft, Project Zomboid y Valheim en tu PC sin comandos. Gratis para Windows.">
 <link rel="icon" href="assets/icon.ico">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
@@ -16,7 +16,7 @@
   --border:rgba(148,178,255,.10);--border2:rgba(148,178,255,.22);
   --text:#e6ecf8;--dim:#a9b5cc;--muted:#7d8aa5;
   --primary:#22d3ee;--primary2:#0ea5e9;--accent:#a78bfa;--ok:#34d399;--warn:#fbbf24;--pink:#f472b6;
-  --palworld:#2dd4bf;--hytale:#fb923c;
+  --palworld:#2dd4bf;--hytale:#fb923c;--minecraft:#4ade80;--zomboid:#ef4444;--valheim:#60a5fa;
   --font:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -62,6 +62,11 @@ nav .links a:hover{color:var(--text)}
 .btn.donate:hover{box-shadow:0 12px 40px rgba(244,114,182,.55)}
 .btn.donate i{animation:beat 1.4s ease-in-out infinite}
 .btn.sm{padding:8px 14px;font-size:13.5px;border-radius:10px}
+.star-btn .fa-star{color:#fbbf24}
+.star-btn:hover .fa-star{animation:beat 1.2s ease-in-out infinite}
+.star-btn .star-count{display:inline-flex;align-items:center;gap:6px;margin-left:2px;padding:2px 10px;border-radius:99px;background:rgba(251,191,36,.14);font-size:13.5px}
+.star-btn b[data-stars]:empty{display:none}
+.star-btn:hover{border-color:rgba(251,191,36,.6)}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
 
 /* hero */
@@ -117,6 +122,23 @@ section{padding:90px 0}
 
 /* games */
 .games{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+/* shorts */
+.shorts-tabs{display:flex;gap:8px;justify-content:center;margin:-8px 0 22px}
+.shorts-tabs button{background:transparent;border:1px solid var(--border2);color:var(--dim);border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.shorts-tabs button.on{color:var(--text);border-color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,transparent)}
+.shorts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.short{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#000;cursor:pointer;padding:0;transition:transform .3s,border-color .3s,box-shadow .3s}
+.short:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:0 18px 50px -20px var(--primary)}
+.short img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.short:hover img{transform:scale(1.04)}
+.short .cap{position:absolute;inset:auto 0 0 0;padding:40px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:13px;font-weight:600;text-align:left;line-height:1.35}
+.short .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,0,0,.88);color:#fff;font-size:22px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.short iframe{width:100%;height:100%;border:0;display:block}
+/* virustotal */
+.vt{display:flex;gap:18px;align-items:center;flex-wrap:wrap;max-width:780px;margin:22px auto 0;text-align:left;padding:18px 22px;border-radius:18px;border:1px solid rgba(52,211,153,.35);background:linear-gradient(135deg,rgba(52,211,153,.08),rgba(14,165,233,.05))}
+.vt .vt-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#34d399;background:rgba(52,211,153,.14);flex:none}
+.vt .vt-txt{flex:1;min-width:220px}.vt h3{margin:0 0 4px;font-size:18px}.vt p{margin:0;color:var(--dim);font-size:14px}
+.vt code{font-size:11.5px;word-break:break-all;color:var(--dim)}
 @media(max-width:900px){.games{grid-template-columns:1fr}}
 .game{position:relative;border-radius:20px;padding:28px;border:1px solid var(--border);overflow:hidden;min-height:250px;transition:transform .35s,border-color .35s,box-shadow .35s}
 .game:hover{transform:translateY(-6px)}
@@ -129,7 +151,11 @@ section{padding:90px 0}
 .game .tag{position:absolute;top:22px;right:22px}
 .game.pal{--c:var(--palworld);background:linear-gradient(135deg,#06281f,#0a1a2e)}
 .game.hyt{--c:var(--hytale);background:linear-gradient(135deg,#221033,#0d1430)}
-.game.pal:hover,.game.hyt:hover{border-color:var(--c);box-shadow:0 20px 60px -20px var(--c)}
+.game.mc{--c:var(--minecraft);background:linear-gradient(135deg,#0f2a12,#0b1a24)}
+.game.pz{--c:var(--zomboid);background:linear-gradient(135deg,#2a0d0d,#140b14)}
+.game.vh{--c:var(--valheim);background:linear-gradient(135deg,#0d2230,#1a1508)}
+.game.new .tag{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);border-color:var(--c)}
+.game:not(.soon):hover{border-color:var(--c);box-shadow:0 20px 60px -20px var(--c)}
 .game .gicon{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
 .game.soon{--c:var(--accent);background:repeating-linear-gradient(135deg,rgba(167,139,250,.05) 0 14px,transparent 14px 28px),var(--bg2);border-style:dashed;border-color:var(--border2);display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
 .game.soon .gicon{animation:spin 6s linear infinite}
@@ -222,9 +248,11 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
     <a class="brand" href="#"><img src="assets/icon.ico" alt="">LL Server Manager</a>
     <div class="links">
       <a href="#juegos">Juegos</a>
+      <a href="#videos">Vídeos</a>
       <a href="#funciones">Funciones</a>
       <a href="#novedades">Novedades</a>
       <a href="#faq">Preguntas</a>
+      <a class="btn sm star-btn" href="https://github.com/Gantz4/llservermanager" target="_blank" rel="noopener" aria-label="Star on GitHub"><i class="fas fa-star"></i><b data-stars></b></a>
       <button class="lang-btn" id="lang-btn" type="button" aria-label="Change language / Cambiar idioma">EN</button>
       <a class="btn sm donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><i class="fas fa-heart"></i>Apoyar</a>
     </div>
@@ -235,13 +263,18 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
   <div class="wrap">
     <span class="pill rv"><span class="dot"></span><span id="ver-pill">Versión estable disponible · Gratis para Windows</span></span>
     <h1 class="rv">Tu propio servidor de juegos,<br><span class="grad">en un par de clics.</span></h1>
-    <p class="lead rv">LL Server Manager descarga, instala, configura y vigila tus servidores de <b>Palworld</b> y <b>Hytale</b> por ti. Sin comandos, sin archivos raros y sin pelearte con el router.</p>
+    <p class="lead rv">LL Server Manager descarga, instala, configura y vigila tus servidores de <b>Palworld</b>, <b>Hytale</b>, <b>Minecraft</b>, <b>Project Zomboid</b> y <b>Valheim</b> por ti. Sin comandos, sin archivos raros y sin pelearte con el router.</p>
     <div class="cta rv">
       <a class="btn primary" data-download href="https://github.com/Gantz4/llservermanager/releases/latest"><i class="fas fa-download"></i>Descargar para Windows</a>
       <a class="btn donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><i class="fas fa-heart"></i>Apoyar el proyecto</a>
-      <a class="btn" href="https://github.com/Gantz4/llservermanager"><i class="fab fa-github"></i>Ver en GitHub</a>
+      <a class="btn star-btn" href="https://github.com/Gantz4/llservermanager" target="_blank" rel="noopener"><i class="fab fa-github"></i><span class="t">Dar una estrella</span><span class="star-count"><i class="fas fa-star"></i><b data-stars></b></span></a>
     </div>
     <div class="meta rv"><span><i class="fab fa-windows"></i> Windows 10 / 11 (64 bits)</span>·<span><i class="fas fa-language"></i> En español e inglés</span>·<span><i class="fas fa-gift"></i> 100 % gratis</span></div>
+    <div class="vt rv">
+      <div class="vt-ico"><i class="fas fa-shield-virus"></i></div>
+      <div class="vt-txt"><h3>Limpio en VirusTotal: 65 de 66 antivirus + 1 falso positivo</h3><p>Análisis de la v2.6.2: Microsoft Defender, Kaspersky, ESET, BitDefender, Avast, Malwarebytes y el resto lo dan <b style="color:#34d399">limpio</b>. El único aviso es un <b>falso positivo</b> de DeepInstinct: decide con IA, sin nombrar ningún virus, y suele marcar instaladores que aún no tienen firma digital. Compruébalo tú mismo con su huella SHA-256:</p><code>3a0481506c08f7a061ae7dc2e4de03073169d4d3b0576cbc793f0d65a8745246</code></div>
+      <a class="btn sm" href="https://www.virustotal.com/gui/file/3a0481506c08f7a061ae7dc2e4de03073169d4d3b0576cbc793f0d65a8745246" target="_blank" rel="noopener"><i class="fas fa-magnifying-glass"></i>Ver análisis</a>
+    </div>
 
     <!-- Mockup animado de la interfaz -->
     <div class="mock" id="mock" aria-label="Vista previa de la interfaz">
@@ -283,7 +316,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 
 <section id="juegos">
   <div class="wrap">
-    <div class="head rv"><div class="kicker">Juegos compatibles</div><h2>Empieza con estos dos.<br>Vienen muchos más.</h2><p>Cada juego tiene su asistente, su configuración y sus herramientas, pensadas para él.</p></div>
+    <div class="head rv"><div class="kicker">Juegos compatibles</div><h2>Cinco juegos listos para jugar.<br>Y vienen más.</h2><p>Cada juego tiene su asistente, su configuración y sus herramientas, pensadas para él.</p></div>
     <div class="games">
       <article class="game pal rv">
         <span class="badge ok tag">Disponible</span>
@@ -309,6 +342,42 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
           <li><i class="fas fa-check"></i>Autenticación del servidor paso a paso</li>
         </ul>
       </article>
+      <article class="game mc rv">
+        <span class="badge ok tag">Disponible</span>
+        <div class="gicon"><i class="fas fa-cubes-stacked"></i></div>
+        <h3>Minecraft</h3>
+        <p>Java Edition: Vanilla, Paper, Purpur, Fabric, Forge, NeoForge y más, con un clic.</p>
+        <ul>
+          <li><i class="fas fa-check"></i>Descarga Java y el loader por ti</li>
+          <li><i class="fas fa-check"></i>Mods, plugins y modpacks de CurseForge</li>
+          <li><i class="fas fa-check"></i>Elige la versión de cada mod o vuelve atrás</li>
+          <li><i class="fas fa-check"></i>OP, lista blanca y baneos con botones</li>
+        </ul>
+      </article>
+      <article class="game pz rv">
+        <span class="badge ok tag">Disponible</span>
+        <div class="gicon"><i class="fas fa-biohazard"></i></div>
+        <h3>Project Zomboid</h3>
+        <p>El servidor dedicado se instala gratis con SteamCMD, con la RAM que elijas.</p>
+        <ul>
+          <li><i class="fas fa-check"></i>Mods del Steam Workshop con buscador</li>
+          <li><i class="fas fa-check"></i>Ajustes del servidor con formularios</li>
+          <li><i class="fas fa-check"></i>Consola, admins y lista blanca</li>
+          <li><i class="fas fa-check"></i>Túnel playit con sus dos puertos UDP</li>
+        </ul>
+      </article>
+      <article class="game vh new rv">
+        <span class="badge ok tag">Nuevo</span>
+        <div class="gicon"><i class="fas fa-shield-halved"></i></div>
+        <h3>Valheim</h3>
+        <p>Servidor dedicado gratis por SteamCMD, con tu mundo, contraseña y crossplay.</p>
+        <ul>
+          <li><i class="fas fa-check"></i>Mods de Thunderstore con BepInEx automático</li>
+          <li><i class="fas fa-check"></i>Instala packs con un código de r2modman</li>
+          <li><i class="fas fa-check"></i>Admins, baneos y permitidos por SteamID</li>
+          <li><i class="fas fa-check"></i>Apagado seguro que guarda el mundo</li>
+        </ul>
+      </article>
       <article class="game soon rv">
         <div class="gicon"><i class="fas fa-gamepad"></i></div>
         <h3>Próximamente</h3>
@@ -316,6 +385,14 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
         <a class="btn sm donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><i class="fas fa-heart"></i>Acelerar el desarrollo</a>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">Vídeos</div><h2>Míralo en menos de un minuto</h2><p>Explicaciones cortas en español y en inglés. Más en <a href="https://www.youtube.com/@LLServerManager/shorts" target="_blank" rel="noopener">nuestro canal de YouTube</a>.</p></div>
+    <div class="shorts-tabs rv" role="tablist"><button type="button" data-sl="es">Español</button><button type="button" data-sl="en">English</button></div>
+    <div class="shorts rv" id="shorts"></div>
   </div>
 </section>
 
@@ -378,7 +455,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
       <a class="btn donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener" style="font-size:17px;padding:15px 30px"><i class="fas fa-mug-hot"></i>Donar en Ko-fi</a>
       <p style="margin-top:16px"><a href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><img height="36" style="border:0;height:36px" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a></p>
       <p style="margin-top:14px"><a class="btn" href="https://www.paypal.com/paypalme/gantz4oficial" target="_blank" rel="noopener"><i class="fab fa-paypal"></i>O dona con PayPal</a></p>
-      <p style="margin-top:18px;font-size:13.5px">¿No puedes donar? Dale una <a href="https://github.com/Gantz4/llservermanager"><i class="fas fa-star"></i> estrella en GitHub</a> y compártelo con tus amigos. ¡También ayuda muchísimo!</p>
+      <p style="margin-top:18px;font-size:13.5px">¿No puedes donar? Dale una <a href="https://github.com/Gantz4/llservermanager" target="_blank" rel="noopener"><i class="fas fa-star"></i> estrella en GitHub</a> y compártelo con tus amigos. ¡También ayuda muchísimo!</p>
     </div>
   </div>
 </section>
@@ -392,12 +469,14 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
         <li><b>Memoria:</b> 8 GB de RAM como mínimo, 16 GB recomendado</li>
         <li><b>Disco:</b> unos 10 GB libres por servidor, mejor en un SSD</li>
         <li><b>Hytale:</b> Java 25 (la app te indica cómo instalarlo) y una cuenta de Hytale</li>
-        <li><b>Palworld:</b> nada más. SteamCMD se usa en modo anónimo</li>
+        <li><b>Palworld, Project Zomboid y Valheim:</b> nada más. SteamCMD se usa en modo anónimo</li>
+        <li><b>Minecraft:</b> nada más. La app descarga la versión de Java correcta</li>
       </ul>
     </div>
     <div class="panel rv">
       <h3><i class="fas fa-circle-question"></i>Preguntas frecuentes</h3>
       <details><summary>¿Es gratis?</summary><p>Sí, completamente. Las donaciones son voluntarias y sirven para dedicarle más tiempo.</p></details>
+      <details><summary>¿Es seguro? ¿Tiene virus?</summary><p>No. Cada instalador se publica con su <a href="https://www.virustotal.com/gui/file/3a0481506c08f7a061ae7dc2e4de03073169d4d3b0576cbc793f0d65a8745246" target="_blank" rel="noopener">análisis de VirusTotal</a> (limpio en 65 de 66 antivirus; el único aviso es un falso positivo de DeepInstinct, por IA, típico de instaladores sin firmar) y el código no envía tus datos a ningún sitio.</p></details>
       <details><summary>¿Windows me avisa al instalarlo?</summary><p>Puede salir el aviso de SmartScreen porque la app aún no está firmada. Pulsa «Más información» y «Ejecutar de todas formas».</p></details>
       <details><summary>¿Cómo se actualiza?</summary><p>La app te avisa cuando hay una versión nueva. Tus servidores y ajustes se conservan al actualizar.</p></details>
       <details><summary>¿Mis amigos ven mi IP?</summary><p>No si usas playit.gg o tu propio VPS desde «Red y acceso». La conexión pasa por un intermediario.</p></details>
@@ -409,7 +488,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 <footer>
   <div class="wrap">
     <span><img src="assets/icon.ico" alt="" style="width:18px;vertical-align:-4px;margin-right:6px">LL Server Manager · Hecho con <i class="fas fa-heart" style="color:var(--pink)"></i> por Gantz4</span>
-    <span>Palworld y Hytale son marcas de sus respectivos dueños. Proyecto no oficial.</span>
+    <span>Palworld, Hytale, Minecraft, Project Zomboid y Valheim son marcas de sus respectivos dueños. Proyecto no oficial.</span>
   </div>
 </footer>
 
@@ -484,20 +563,46 @@ fetch(`https://api.github.com/repos/${REPO}/releases?per_page=4`)
   })
   .catch(() => {});
 
+// Star count from GitHub (stays hidden if the API is unreachable)
+fetch(`https://api.github.com/repos/${REPO}`)
+  .then(r => r.ok ? r.json() : null)
+  .then(d => { if (d && typeof d.stargazers_count === 'number') document.querySelectorAll('[data-stars]').forEach(b => b.textContent = d.stargazers_count); })
+  .catch(() => {});
+
+// ── YouTube shorts (lite embeds: a thumbnail until clicked, then the player) ──
+const SHORTS = {
+  es: [['mEk4hny9VGA', 'Crea tu servidor de Palworld y Hytale GRATIS en 2 clics'], ['dNI0t4Drs7U', 'Monta tu servidor GRATIS en Windows'],
+       ['XeVZhhAYS9w', 'Cómo crear un servidor de Hytale gratis'], ['LG1Guj7c754', 'Vigila tu servidor en tiempo real'], ['jjRBiAtyxn4', 'Recursos, red y Discord']],
+  en: [['mS3KvuRlRq0', 'Host your own Palworld & Hytale server FREE in 2 clicks'], ['jjuR8Zog8fw', 'Monitor your server in real time'], ['arIqYCCcjnA', 'Resources and settings']],
+};
+let shortsLang = null;
+function renderShorts(l) {
+  shortsLang = l;
+  document.querySelectorAll('[data-sl]').forEach(b => { b.classList.toggle('on', b.dataset.sl === l); b.setAttribute('aria-selected', b.dataset.sl === l); });
+  document.getElementById('shorts').innerHTML = SHORTS[l].map(([id, t]) => `<button type="button" class="short" data-yt="${id}" aria-label="${esc(t)}">
+      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"><i class="fas fa-play"></i></span><span class="cap">${esc(t)}</span></button>`).join('');
+}
+document.querySelectorAll('[data-sl]').forEach(b => b.addEventListener('click', () => renderShorts(b.dataset.sl)));
+document.getElementById('shorts').addEventListener('click', e => {
+  const b = e.target.closest('[data-yt]'); if (!b) return;
+  b.outerHTML = `<div class="short"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="${esc(b.getAttribute('aria-label'))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+});
+
 // ── Language (ES / EN) ───────────────────────────────────────────────────────
 // Spanish is the page as written; English replaces these blocks. The choice is remembered.
 const EN = {
   'nav .links a[href="#juegos"]': 'Games',
+  'nav .links a[href="#videos"]': 'Videos',
   'nav .links a[href="#funciones"]': 'Features',
   'nav .links a[href="#novedades"]': "What's new",
   'nav .links a[href="#faq"]': 'FAQ',
   'nav .links .donate': '<i class="fas fa-heart"></i>Support',
   '#ver-pill': 'Stable version available · Free for Windows',
   '.hero h1': 'Your own game server,<br><span class="grad">in just a couple of clicks.</span>',
-  '.hero .lead': 'LL Server Manager downloads, installs, configures and watches over your <b>Palworld</b> and <b>Hytale</b> servers for you. No commands, no weird files and no fighting with your router.',
+  '.hero .lead': 'LL Server Manager downloads, installs, configures and watches over your <b>Palworld</b>, <b>Hytale</b>, <b>Minecraft</b>, <b>Project Zomboid</b> and <b>Valheim</b> servers for you. No commands, no weird files and no fighting with your router.',
   '.hero .cta .primary': '<i class="fas fa-download"></i>Download for Windows',
   '.hero .cta .donate': '<i class="fas fa-heart"></i>Support the project',
-  '.hero .cta a[href="https://github.com/Gantz4/llservermanager"]': '<i class="fab fa-github"></i>View on GitHub',
+  '.hero .star-btn .t': 'Give it a star',
   '.hero .meta': '<span><i class="fab fa-windows"></i> Windows 10 / 11 (64-bit)</span>·<span><i class="fas fa-language"></i> English &amp; Spanish</span>·<span><i class="fas fa-gift"></i> 100% free</span>',
   '.mock .bar span': 'LL Server Manager — Dashboard',
   '.mock .side': `<div class="new"><i class="fas fa-plus"></i>New server</div>
@@ -525,7 +630,10 @@ const EN = {
           <div class="card"><small>PC CPU</small><div class="big" id="cpu">31 %</div><div class="meter"><b style="--a:25%;--b:45%;background:var(--primary)"></b></div></div>
           <div class="card"><small>Memory</small><div class="big">11.2 GB</div><div class="meter"><b style="--a:50%;--b:62%;background:var(--accent)"></b></div></div>
           <div class="card"><small>Network</small><div class="spark"><i style="animation-delay:-.2s"></i><i style="animation-delay:-1s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-1.8s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-1.4s"></i><i style="animation-delay:-2s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-1.2s"></i><i style="animation-delay:-.1s"></i></div></div>`,
-  '#juegos .head': '<div class="kicker">Supported games</div><h2>Start with these two.<br>Many more are coming.</h2><p>Each game has its own wizard, settings and tools, made for it.</p>',
+  '.hero .vt': `<div class="vt-ico"><i class="fas fa-shield-virus"></i></div>
+      <div class="vt-txt"><h3>Clean on VirusTotal: 65 of 66 engines + 1 false positive</h3><p>v2.6.2 scan: Microsoft Defender, Kaspersky, ESET, BitDefender, Avast, Malwarebytes and the rest report it <b style="color:#34d399">clean</b>. The only flag is a <b>false positive</b> from DeepInstinct: it decides with AI, names no virus, and often flags installers that are not code-signed yet. Check it yourself with its SHA-256 fingerprint:</p><code>3a0481506c08f7a061ae7dc2e4de03073169d4d3b0576cbc793f0d65a8745246</code></div>
+      <a class="btn sm" href="https://www.virustotal.com/gui/file/3a0481506c08f7a061ae7dc2e4de03073169d4d3b0576cbc793f0d65a8745246" target="_blank" rel="noopener"><i class="fas fa-magnifying-glass"></i>View report</a>`,
+  '#juegos .head': '<div class="kicker">Supported games</div><h2>Five games ready to play.<br>And more are coming.</h2><p>Each game has its own wizard, settings and tools, made for it.</p>',
   '#juegos .game.pal': `<span class="badge ok tag">Available</span>
         <div class="gicon"><i class="fas fa-paw"></i></div>
         <h3>Palworld</h3>
@@ -546,10 +654,41 @@ const EN = {
           <li><i class="fas fa-check"></i>Console with live commands</li>
           <li><i class="fas fa-check"></i>Step-by-step server authentication</li>
         </ul>`,
+  '#juegos .game.mc': `<span class="badge ok tag">Available</span>
+        <div class="gicon"><i class="fas fa-cubes-stacked"></i></div>
+        <h3>Minecraft</h3>
+        <p>Java Edition: Vanilla, Paper, Purpur, Fabric, Forge, NeoForge and more, in one click.</p>
+        <ul>
+          <li><i class="fas fa-check"></i>Downloads Java and the loader for you</li>
+          <li><i class="fas fa-check"></i>CurseForge mods, plugins and modpacks</li>
+          <li><i class="fas fa-check"></i>Pick each mod's version or roll back</li>
+          <li><i class="fas fa-check"></i>OP, whitelist and bans with buttons</li>
+        </ul>`,
+  '#juegos .game.pz': `<span class="badge ok tag">Available</span>
+        <div class="gicon"><i class="fas fa-biohazard"></i></div>
+        <h3>Project Zomboid</h3>
+        <p>The dedicated server installs for free with SteamCMD, with the RAM you choose.</p>
+        <ul>
+          <li><i class="fas fa-check"></i>Steam Workshop mods with search</li>
+          <li><i class="fas fa-check"></i>Server settings with simple forms</li>
+          <li><i class="fas fa-check"></i>Console, admins and whitelist</li>
+          <li><i class="fas fa-check"></i>playit tunnel with both UDP ports</li>
+        </ul>`,
+  '#juegos .game.vh': `<span class="badge ok tag">New</span>
+        <div class="gicon"><i class="fas fa-shield-halved"></i></div>
+        <h3>Valheim</h3>
+        <p>Free dedicated server through SteamCMD, with your world, password and crossplay.</p>
+        <ul>
+          <li><i class="fas fa-check"></i>Thunderstore mods with automatic BepInEx</li>
+          <li><i class="fas fa-check"></i>Install packs from an r2modman code</li>
+          <li><i class="fas fa-check"></i>Admins, bans and allow list by SteamID</li>
+          <li><i class="fas fa-check"></i>Safe shutdown that saves the world</li>
+        </ul>`,
   '#juegos .game.soon': `<div class="gicon"><i class="fas fa-gamepad"></i></div>
         <h3>Coming soon</h3>
         <p>I'm already working on the next games.<br>The more support, the sooner they arrive.</p>
         <a class="btn sm donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><i class="fas fa-heart"></i>Speed up development</a>`,
+  '#videos .head': '<div class="kicker">Videos</div><h2>See it in under a minute</h2><p>Short explainers in English and Spanish. More on <a href="https://www.youtube.com/@LLServerManager/shorts" target="_blank" rel="noopener">our YouTube channel</a>.</p>',
   '#funciones .head': '<div class="kicker">Features</div><h2>Everything your server needs</h2><p>Made for people who just want to play with friends, with plenty of power for those who want more.</p>',
   '#funciones .feats': `<div class="feat rv"><i class="fas fa-wand-magic-sparkles"></i><h3>Setup wizard</h3><p>Pick the game, name and drive. The app downloads and installs everything.</p></div>
       <div class="feat rv"><i class="fas fa-gauge-high"></i><h3>Real-time dashboard</h3><p>Status, online players, CPU, RAM, network and drives at a glance.</p></div>
@@ -580,23 +719,25 @@ const EN = {
       <a class="btn donate" data-donate href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener" style="font-size:17px;padding:15px 30px"><i class="fas fa-mug-hot"></i>Donate on Ko-fi</a>
       <p style="margin-top:16px"><a href="https://ko-fi.com/F1F016FDYT" target="_blank" rel="noopener"><img height="36" style="border:0;height:36px" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a></p>
       <p style="margin-top:14px"><a class="btn" href="https://www.paypal.com/paypalme/gantz4oficial" target="_blank" rel="noopener"><i class="fab fa-paypal"></i>Or donate with PayPal</a></p>
-      <p style="margin-top:18px;font-size:13.5px">Can't donate? Give it a <a href="https://github.com/Gantz4/llservermanager"><i class="fas fa-star"></i> star on GitHub</a> and share it with your friends. That helps a lot too!</p>`,
+      <p style="margin-top:18px;font-size:13.5px">Can't donate? Give it a <a href="https://github.com/Gantz4/llservermanager" target="_blank" rel="noopener"><i class="fas fa-star"></i> star on GitHub</a> and share it with your friends. That helps a lot too!</p>`,
   '#faq .panel:nth-child(1)': `<h3><i class="fas fa-desktop"></i>Requirements</h3>
       <ul>
         <li><b>System:</b> Windows 10 or 11, 64-bit</li>
         <li><b>Memory:</b> 8 GB of RAM minimum, 16 GB recommended</li>
         <li><b>Disk:</b> about 10 GB free per server, ideally on an SSD</li>
         <li><b>Hytale:</b> Java 25 (the app shows you how to install it) and a Hytale account</li>
-        <li><b>Palworld:</b> nothing else. SteamCMD runs in anonymous mode</li>
+        <li><b>Palworld, Project Zomboid and Valheim:</b> nothing else. SteamCMD runs in anonymous mode</li>
+        <li><b>Minecraft:</b> nothing else. The app downloads the right Java version</li>
       </ul>`,
   '#faq .panel:nth-child(2)': `<h3><i class="fas fa-circle-question"></i>FAQ</h3>
       <details><summary>Is it free?</summary><p>Yes, completely. Donations are optional and let me spend more time on it.</p></details>
+      <details><summary>Is it safe? Does it have viruses?</summary><p>No viruses. Every installer is published with its <a href="https://www.virustotal.com/gui/file/3a0481506c08f7a061ae7dc2e4de03073169d4d3b0576cbc793f0d65a8745246" target="_blank" rel="noopener">VirusTotal report</a> (clean on 65 of 66 engines; the only flag is a DeepInstinct AI false positive, typical for unsigned installers) and the app doesn't send your data anywhere.</p></details>
       <details><summary>Does Windows warn me when installing?</summary><p>You may see the SmartScreen warning because the app is not signed yet. Click "More info" and then "Run anyway".</p></details>
       <details><summary>How does it update?</summary><p>The app tells you when a new version is out and installs it with one click. Your servers and settings are kept.</p></details>
       <details><summary>Can my friends see my IP?</summary><p>Not if you use playit.gg or your own VPS from "Network &amp; access". The connection goes through a relay.</p></details>
       <details><summary>I found a bug, where do I report it?</summary><p>Open an <a href="https://github.com/Gantz4/llservermanager/issues">Issue on GitHub</a> describing what happened and, if you can, with a screenshot.</p></details>`,
   'footer .wrap': `<span><img src="assets/icon.ico" alt="" style="width:18px;vertical-align:-4px;margin-right:6px">LL Server Manager · Made with <i class="fas fa-heart" style="color:var(--pink)"></i> by Gantz4</span>
-    <span>Palworld and Hytale are trademarks of their respective owners. Unofficial project.</span>`,
+    <span>Palworld, Hytale, Minecraft, Project Zomboid and Valheim are trademarks of their respective owners. Unofficial project.</span>`,
   '.fab-donate span': 'Support the project',
 };
 const ES_TITLE = document.title, EN_TITLE = 'LL Server Manager — Create your game servers in minutes';
@@ -613,11 +754,12 @@ function setLang(l) {
   document.getElementById('lang-btn').textContent = lang === 'en' ? 'ES' : 'EN';
   document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el)); // blocks just rebuilt
   renderReleases();
+  renderShorts(lang);
 }
 document.getElementById('lang-btn').addEventListener('click', () => setLang(lang === 'en' ? 'es' : 'en'));
 let saved = null; try { saved = localStorage.getItem('llsm.lang'); } catch (e) {}
 const startLang = saved || (/^es\b/i.test(navigator.language || '') ? 'es' : 'en');
-if (startLang === 'en') setLang('en');
+if (startLang === 'en') setLang('en'); else renderShorts('es');
 </script>
 </body>
 </html>

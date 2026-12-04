@@ -19,6 +19,27 @@ La app avisa sola cuando hay una versión nueva. Tus servidores y ajustes se con
   - ...
 -->
 
+## [2.6.2] - 2026-12-04
+
+### ✨ Nuevo
+- **Servidores de Valheim** con SteamCMD: mundo, contraseña, público, crossplay y dificultad; admins, baneos y permitidos por SteamID; apagado que guarda el mundo.
+- **Mods de Thunderstore para Valheim** con BepInEx automático, e instalación de **packs** por código de perfil de r2modman o modpack de Thunderstore (mismas versiones que tus amigos).
+
+### 🐞 Corregido
+- **Project Zomboid**: el túnel de playit.gg ahora se crea con descripción y con los dos puertos UDP que necesita; antes nadie podía entrar por la IP de la app.
+
+## [2.6.1]
+
+### 🔧 Mejorado
+- Al eliminar un servidor puedes enviar también su carpeta a la Papelera.
+- Modpacks de Minecraft: botón **Quitar modpack**, y al instalar otro el anterior se quita solo (con copia).
+
+### 🐞 Corregido
+- Clave de CurseForge rechazada (403) con claves válidas.
+- La pantalla de problemas ya no parpadea y no guarda errores de arranques anteriores.
+
+> Las versiones 2.4 a 2.6.0 (Minecraft, Project Zomboid, actualizaciones automáticas, temas…) están en [Releases](https://github.com/Gantz4/llservermanager/releases).
+
 ## [2.3.1] - Primera versión estable
 
 Crea y gestiona servidores de **Palworld** y **Hytale** en tu PC, sin comandos ni archivos raros.

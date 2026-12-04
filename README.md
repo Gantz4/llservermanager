@@ -6,7 +6,7 @@
 
 ### Tu propio servidor de juegos, en un par de clics.
 
-Crea, configura y vigila servidores de **Palworld** y **Hytale** en tu PC.<br>
+Crea, configura y vigila servidores de **Palworld**, **Hytale**, **Minecraft**, **Project Zomboid** y **Valheim** en tu PC.<br>
 Sin comandos, sin archivos raros y sin pelearte con el router.
 
 [![Descargar](https://img.shields.io/github/v/release/Gantz4/llservermanager?label=Descargar&style=for-the-badge&color=22d3ee&logo=windows&logoColor=white)](https://github.com/Gantz4/llservermanager/releases/latest)
@@ -17,6 +17,7 @@ Sin comandos, sin archivos raros y sin pelearte con el router.
 ![Windows](https://img.shields.io/badge/Windows_10%2F11-64_bits-0078D6?logo=windows&logoColor=white)
 ![Idioma](https://img.shields.io/badge/idioma-espa%C3%B1ol-34d399)
 ![Precio](https://img.shields.io/badge/precio-gratis-fbbf24)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-limpio%20(65%2F66%20%2B%201%20falso%20positivo)-34d399?logo=virustotal&logoColor=white)](https://www.virustotal.com/gui/file/3a0481506c08f7a061ae7dc2e4de03073169d4d3b0576cbc793f0d65a8745246)
 
 </div>
 
@@ -28,7 +29,22 @@ Sin comandos, sin archivos raros y sin pelearte con el router.
 |:-:|---|:-:|---|
 | 🐾 | **Palworld** | ✅ Disponible | Instalación automática con SteamCMD, todos los ajustes del mundo, jugadores (expulsar, banear, anuncios) y copias de seguridad |
 | 🧊 | **Hytale** | ✅ Disponible | Descargador oficial, ayuda con Java 25 y el inicio de sesión, mods, mundos, consola y configuración avanzada |
+| ⛏️ | **Minecraft** | ✅ Disponible | Vanilla, Paper, Purpur, Fabric, Forge, NeoForge y más; Java automático; mods, plugins y modpacks de CurseForge con elección de versión |
+| 🧟 | **Project Zomboid** | ✅ Disponible | Instalación con SteamCMD, mods del Steam Workshop, ajustes con formularios, consola, admins y lista blanca |
+| 🛡️ | **Valheim** | 🆕 Nuevo | Instalación con SteamCMD, mundo/contraseña/crossplay, mods de Thunderstore con BepInEx, packs por código de r2modman y listas por SteamID |
 | 🕹️ | **Más juegos** | 🚧 Próximamente | Ya están en desarrollo. Cuanto más apoyo, antes llegan |
+
+## 🎬 Vídeos
+
+Explicaciones cortas en español e inglés en **[nuestro canal de YouTube](https://www.youtube.com/@LLServerManager/shorts)**:
+
+| 🇪🇸 Español | 🇬🇧 English |
+|---|---|
+| [Crea tu servidor de Palworld y Hytale GRATIS en 2 clics](https://youtube.com/shorts/mEk4hny9VGA) | [Host your own Palworld & Hytale server FREE in 2 clicks](https://youtube.com/shorts/mS3KvuRlRq0) |
+| [Cómo crear un servidor de Hytale gratis](https://youtube.com/shorts/XeVZhhAYS9w) | [Monitor your server in real time](https://youtube.com/shorts/jjuR8Zog8fw) |
+| [Vigila tu servidor en tiempo real](https://youtube.com/shorts/LG1Guj7c754) | [Resources and settings](https://youtube.com/shorts/arIqYCCcjnA) |
+| [Recursos, red y Discord](https://youtube.com/shorts/jjRBiAtyxn4) | |
+| [Monta tu servidor GRATIS en Windows](https://youtube.com/shorts/dNI0t4Drs7U) | |
 
 ## ✨ Funciones
 
@@ -51,6 +67,9 @@ Sin comandos, sin archivos raros y sin pelearte con el router.
 2. **Crea tu servidor**: pulsa *Nuevo servidor*, elige el juego y el disco.
 3. **Pulsa Iniciar** y comparte la dirección con tus amigos.
 
+> [!TIP]
+> **Sin virus:** cada instalador se analiza en [VirusTotal](https://www.virustotal.com/gui/file/3a0481506c08f7a061ae7dc2e4de03073169d4d3b0576cbc793f0d65a8745246) v2.6.2: **limpio en 65 de 66 antivirus** (Microsoft Defender, Kaspersky, ESET, BitDefender…) **+ 1 falso positivo**: DeepInstinct, que decide con IA y no nombra ningún virus, suele marcar instaladores sin firma digital. SHA-256: `3a0481506c08f7a061ae7dc2e4de03073169d4d3b0576cbc793f0d65a8745246`
+
 > [!NOTE]
 > Windows puede mostrar el aviso de **SmartScreen** porque la app aún no está firmada. Pulsa **Más información → Ejecutar de todas formas**.
 
@@ -62,6 +81,8 @@ Sin comandos, sin archivos raros y sin pelearte con el router.
 | Memoria | 8 GB de RAM | 16 GB de RAM |
 | Disco | 10 GB libres por servidor | SSD |
 | Hytale | Java 25 y una cuenta de Hytale | — |
+| Minecraft | Nada: la app descarga Java | 4 GB de RAM para el servidor |
+| Palworld, Zomboid, Valheim | Nada: SteamCMD en modo anónimo | — |
 
 ## 📰 Novedades
 
@@ -90,5 +111,5 @@ Abre un **[Issue](https://github.com/Gantz4/llservermanager/issues/new)** contan
 ---
 
 <div align="center">
-<sub>Palworld y Hytale son marcas de sus respectivos dueños. LL Server Manager es un proyecto independiente y no oficial.</sub>
+<sub>Palworld, Hytale, Minecraft, Project Zomboid y Valheim son marcas de sus respectivos dueños. LL Server Manager es un proyecto independiente y no oficial.</sub>
 </div>
